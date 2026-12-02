@@ -1,0 +1,118 @@
+.opening .intro__header {
+  position: sticky;
+  z-index: 9;
+  inset: 0 auto auto;
+  min-block-size: clamp(56px, 5.15cqw, 104px);
+  padding: clamp(1rem, 2.2cqw, 2.75rem) 3.05% 0.85rem 2.656%;
+  align-items: center;
+  background: var(--paper);
+}
+
+.work {
+  --work-pin: clamp(10px, 1.4svh, 20px);
+  --work-gap: 22svh;
+  padding-block-start: 11svh;
+}
+.work [data-projects] { padding-block-end: 12svh; }
+.work .project {
+  position: sticky;
+  inset-block-start: var(--work-pin);
+  display: flex;
+  flex-direction: column;
+  block-size: calc(100svh - 2 * var(--work-pin));
+  padding: 0 var(--edge);
+  background: var(--paper);
+  scroll-margin-block-start: var(--work-pin);
+}
+.work .project + .project { margin-block-start: var(--work-gap); }
+.work .project__head {
+  flex: none;
+  align-items: center;
+  min-block-size: clamp(65px, 5.48cqw, 119px);
+  margin: 0;
+  padding-block: 0.55rem;
+  border-block-start: 1px solid #0003;
+}
+.work .project__head p {
+  font-size: clamp(0.95rem, 1.3cqw, 1.55rem);
+  letter-spacing: -0.027em;
+}
+.work .project__image {
+  flex: 1;
+  min-block-size: 0;
+  aspect-ratio: auto;
+}
+
+/* Keep this wrapper transparent without opacity, so its layers can sample the page. */
+.scroll-depth {
+  block-size: clamp(83px, 17svh, 255px);
+  opacity: 1;
+  visibility: hidden;
+}
+.scroll-depth[data-visible] { visibility: visible; }
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .scroll-depth::before, .scroll-depth::after, .scroll-depth span, .scroll-depth i {
+    position: absolute;
+    inset: 0;
+    content: "";
+  }
+  .scroll-depth::before {
+    --blur: calc(3px * var(--depth, 0));
+    mask-image: linear-gradient(transparent 10%, black 48%, transparent 86%);
+  }
+  .scroll-depth span {
+    --blur: calc(8px * var(--depth, 0));
+    mask-image: linear-gradient(transparent 31%, black 67%, transparent 99%);
+  }
+  .scroll-depth i {
+    --blur: calc(16px * var(--depth, 0));
+    mask-image: linear-gradient(transparent 52%, black 82%, transparent 100%);
+  }
+  .scroll-depth::after {
+    --blur: calc(26px * var(--depth, 0));
+    mask-image: linear-gradient(transparent 66%, black 100%);
+  }
+  .scroll-depth::before, .scroll-depth::after, .scroll-depth span, .scroll-depth i {
+    -webkit-backdrop-filter: blur(var(--blur));
+    backdrop-filter: blur(var(--blur));
+  }
+}
+
+@container (max-width: 760px) {
+  .opening .intro__header {
+    padding: 0.85rem var(--edge);
+    row-gap: 0.65rem;
+  }
+  .work { --work-gap: 20svh; padding-block-start: 6svh; }
+  .work .project__head { padding-block: 0.8rem; }
+  .work .project { block-size: calc(82svh - var(--work-pin)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .work .project { position: relative; inset-block-start: auto; block-size: auto; }
+  .work .project + .project { margin-block-start: 1.8rem; }
+  .work .project__image { flex: none; aspect-ratio: 1843 / 932; }
+}
+
+/* Pull the complete cover composition up while keeping the three rows aligned. */
+@container (min-width: 761px) {
+  .opening .cover {
+    --cover-height: 56.25cqw;
+    --cover-trim: clamp(55px, 8.8cqw, 168px);
+    aspect-ratio: auto;
+    block-size: calc(var(--cover-height) - var(--cover-trim));
+  }
+  .opening .cover__layout {
+    inset-block: calc(-1 * var(--cover-trim)) auto;
+    block-size: var(--cover-height);
+  }
+  .opening .cover__copy {
+    inset-block-start: calc(0.834 * var(--cover-height) - var(--cover-trim));
+  }
+}
+@container (max-width: 760px) {
+  .opening .cover {
+    justify-content: flex-start;
+    min-block-size: auto;
+    padding-block-start: clamp(2rem, 8cqw, 3.75rem);
+  }
+}

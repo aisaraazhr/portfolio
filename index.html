@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Qistina Aisara’s creative portfolio, from brand identity and typography to illustration, websites, 3D artwork and games.">
+  <meta name="theme-color" content="#f2f2f1">
+  <link rel="icon" href="assets/intro-star.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="motion.css">
+  <link rel="stylesheet" href="interactions.css">
+  <link rel="stylesheet" href="scroll-layout.css">
+  <script src="portfolio-content.js" defer></script>
+  <script src="site.js" defer></script>
+  <script src="motion.js" defer></script>
+  <script src="interactions.js" defer></script>
+  <title>Qistina Aisara’s Portfolio</title>
+</head>
+<body>
+  <div class="site">
+    <a class="skip-link" href="#work">Skip to work</a>
+    <main id="top">
+      <div class="opening">
+      <header class="intro__header">
+        <a class="intro__home" href="#top">Creative Portfolio</a>
+        <span class="intro__year">2026</span>
+        <nav class="intro__links" aria-label="Profile links">
+          <span data-site-link="github">GitHub</span>
+          <span data-site-link="linkedin">LinkedIn</span>
+          <span data-site-link="resume">Resume</span>
+        </nav>
+      </header>
+      <section class="cover" aria-label="Portfolio cover">
+        <div class="cover__layout">
+          <h1 class="cover__heading">
+            <span class="visually-hidden">Qistina Aisara’s Portfolio</span>
+            <img class="cover__line cover__line--qistina" src="assets/cover-qistina.svg" alt="">
+            <img class="cover__line cover__line--aisara" src="assets/cover-aisara.svg" alt="">
+            <img class="cover__line cover__line--portfolio" src="assets/cover-portfolio.svg" alt="">
+          </h1>
+          <a class="cover__thumb cover__thumb--3d" href="#3d-artworks" aria-label="View 3D Artworks">
+            <img src="assets/cover-3d.webp" width="267" height="150" alt="">
+          </a>
+          <a class="cover__thumb cover__thumb--type" href="#typography" aria-label="View Typography">
+            <img src="assets/cover-typography.webp" width="281" height="147" alt="">
+          </a>
+        </div>
+        <p class="cover__copy">
+          <span>I designed lettering for brands, illustrations, and also 3D works.</span>
+          <span>These are my creative artworks that i would love to show to the world!</span>
+        </p>
+      </section>
+
+      <section class="intro" aria-label="Introduction">
+        <img class="intro__portrait" src="assets/qistina-aisara.webp" alt="Qistina Aisara seated in a cream hijab" decoding="async">
+        <nav class="intro__skills" aria-label="Portfolio categories">
+          <a class="skill-star skill-star--before" data-skill="illustration" href="#illustration" aria-label="View Illustration">
+            <img class="skill-star__symbol" src="assets/intro-star.svg" alt="">
+            <span data-skill-label aria-hidden="true">Illustration</span>
+          </a>
+          <a class="skill-star skill-star--after" data-skill="web-design" href="#web-design" aria-label="View Web Design">
+            <img class="skill-star__symbol" src="assets/intro-star.svg" alt="">
+            <span data-skill-label aria-hidden="true">Web Design</span>
+          </a>
+          <a class="skill-star skill-star--before" data-skill="brand-identity" href="#brand-identity" aria-label="View Brand Identity">
+            <img class="skill-star__symbol" src="assets/intro-star.svg" alt="">
+            <span data-skill-label aria-hidden="true">Brand Identity</span>
+          </a>
+          <a class="skill-star skill-star--after" data-skill="game" href="#game" aria-label="View Game">
+            <img class="skill-star__symbol" src="assets/intro-star.svg" alt="">
+            <span data-skill-label aria-hidden="true">Game</span>
+          </a>
+          <a class="skill-star skill-star--before" data-skill="3d-artworks" href="#3d-artworks" aria-label="View 3D Artworks">
+            <img class="skill-star__symbol" src="assets/intro-star.svg" alt="">
+            <span data-skill-label aria-hidden="true">3D Artwork</span>
+          </a>
+          <a class="skill-star skill-star--after" data-skill="typography" href="#typography" aria-label="View Typography">
+            <img class="skill-star__symbol" src="assets/intro-star.svg" alt="">
+            <span data-skill-label aria-hidden="true">Typography</span>
+          </a>
+        </nav>
+      </section>
+
+      </div>
+      <section class="work" id="work" aria-labelledby="work-heading">
+        <h2 class="visually-hidden" id="work-heading">Selected work</h2>
+        <div data-projects></div>
+      </section>
+    </main>
+
+    <footer class="footer" id="contact">
+      <nav class="footer__nav" aria-label="Contact and profiles">
+        <span data-site-link="linkedin">LinkedIn</span>
+        <span data-site-link="resume">Resume</span>
+        <span class="footer__instagram" data-site-link="instagram">Instagram</span>
+      </nav>
+      <div class="footer__closing">
+        <div class="footer__meta">
+          <p>
+            <span>Thank you for exploring my works. If there is any questions,</span>
+            <span>ideas and projects in mind, feel free to contact me. I’m blessed to bring your vision to life.</span>
+          </p>
+          <a class="footer__email" href="mailto:qistinaaisara@gmail.com">qistinaaisara@gmail.com</a>
+        </div>
+        <img class="footer__wordmark" src="assets/footer-aisaraazhar.svg" alt="Aisara Azhar" loading="lazy" decoding="async">
+      </div>
+    </footer>
+  </div>
+
+  <div class="scroll-depth" aria-hidden="true"><span></span><i></i></div>
+  <span class="work-pointer" aria-hidden="true" hidden>SEE MORE</span>
+  <dialog class="work-viewer" aria-labelledby="work-viewer-title">
+    <div class="work-viewer__head">
+      <div>
+        <h2 id="work-viewer-title"></h2>
+        <p data-viewer-caption></p>
+      </div>
+      <form method="dialog"><button type="submit">Close</button></form>
+    </div>
+    <div data-viewer-media></div>
+  </dialog>
+
+  <template id="project-template">
+    <article class="project" data-work-reveal>
+      <div class="project__head">
+        <h3 data-work-text></h3>
+        <p data-work-text></p>
+      </div>
+      <div class="project__image" data-work-image>
+        <div class="project__media"></div>
+      </div>
+    </article>
+  </template>
+</body>
+</html>
